@@ -2,6 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
+    ":disableDependencyDashboard",
     ":automergeAll",
     ":automergePr",
     ":automergeRequireAllStatusChecksPassed",
@@ -17,6 +18,9 @@
   "platformAutomerge": true,
   "prCreation": "immediate",
   "rebaseWhen": "auto",
+  "stabilityDays": 0,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
   "pip_requirements": {
     "fileMatch": ["(^|/)requirements\\.txt$", "tutorials/.*/requirements\\.txt$"]
   },
