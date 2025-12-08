@@ -18,6 +18,14 @@ logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
+# Dark mode JS
+DARK_MODE_JS = """
+function() {
+    document.body.classList.add('dark');
+    document.querySelector('gradio-app').style.backgroundColor = 'var(--background-fill-primary)';
+}
+"""
+
 
 def transcribe(audio) -> str:
     """Transcribe audio file or recording."""
@@ -42,7 +50,7 @@ def transcribe(audio) -> str:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Whisper Transcriber") as demo:
+with gr.Blocks(title="Whisper Transcriber", theme=gr.themes.Soft(primary_hue="green"), js=DARK_MODE_JS) as demo:
     gr.Markdown("# 🎙️ Whisper Transcriber\nRecord your voice or upload an audio file to get a transcription.")
 
     with gr.Row(equal_height=True):

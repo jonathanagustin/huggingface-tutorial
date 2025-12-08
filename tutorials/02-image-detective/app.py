@@ -18,6 +18,14 @@ logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
+# Dark mode JS
+DARK_MODE_JS = """
+function() {
+    document.body.classList.add('dark');
+    document.querySelector('gradio-app').style.backgroundColor = 'var(--background-fill-primary)';
+}
+"""
+
 
 def classify(image, labels_text: str) -> dict:
     """Classify image against user-provided labels."""
@@ -49,7 +57,7 @@ def classify(image, labels_text: str) -> dict:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Image Detective") as demo:
+with gr.Blocks(title="Image Detective", theme=gr.themes.Soft(primary_hue="blue"), js=DARK_MODE_JS) as demo:
     gr.Markdown("# 🔍 Image Detective\nUpload an image and define your own categories!")
 
     with gr.Row(equal_height=True):
