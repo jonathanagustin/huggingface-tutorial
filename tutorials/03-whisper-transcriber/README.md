@@ -2,7 +2,7 @@
 title: Whisper Transcriber
 emoji: 🎙️
 colorFrom: green
-colorTo: teal
+colorTo: green
 sdk: gradio
 sdk_version: "6.0.2"
 app_file: app.py

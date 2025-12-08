@@ -2,7 +2,7 @@
 title: Instant Translator
 emoji: 🌍
 colorFrom: red
-colorTo: orange
+colorTo: yellow
 sdk: gradio
 sdk_version: "6.0.2"
 app_file: app.py

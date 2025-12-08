@@ -2,7 +2,7 @@
 title: Image Detective
 emoji: 🔍
 colorFrom: blue
-colorTo: cyan
+colorTo: blue
 sdk: gradio
 sdk_version: "6.0.2"
 app_file: app.py
