@@ -22,6 +22,14 @@ logger.info(f"MODEL_ID: {MODEL_ID}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
+# Force dark mode
+FORCE_DARK_MODE = """
+function() {
+    if (document.querySelectorAll('.dark').length === 0) {
+        document.querySelector('body').classList.add('dark');
+    }
+}
+"""
 
 
 def classify(image, labels_text: str) -> dict:
@@ -50,7 +58,7 @@ def classify(image, labels_text: str) -> dict:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Image Detective") as demo:
+with gr.Blocks(title="Image Detective", js=FORCE_DARK_MODE) as demo:
     gr.Markdown("# 🔍 Image Detective\nUpload an image and define your own categories!")
 
     with gr.Row(equal_height=True):

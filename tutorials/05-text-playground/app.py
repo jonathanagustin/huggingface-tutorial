@@ -25,6 +25,14 @@ logger.info(f"DEFAULT_TEMPERATURE: {DEFAULT_TEMPERATURE}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
+# Force dark mode
+FORCE_DARK_MODE = """
+function() {
+    if (document.querySelectorAll('.dark').length === 0) {
+        document.querySelector('body').classList.add('dark');
+    }
+}
+"""
 
 
 def generate(prompt: str, max_tokens: int, temperature: float) -> str:
@@ -53,7 +61,7 @@ def generate(prompt: str, max_tokens: int, temperature: float) -> str:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Text Playground") as demo:
+with gr.Blocks(title="Text Playground", js=FORCE_DARK_MODE) as demo:
     gr.Markdown("# ✍️ Text Playground\nGenerate creative text with powerful language models!")
 
     prompt = gr.Textbox(
