@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Python dependencies
+  # Python dependencies for all tutorials
   - package-ecosystem: "pip"
     directory: "/tutorials/01-sentiment-explorer"
     schedule:
@@ -33,6 +33,30 @@ updates:
 
   - package-ecosystem: "pip"
     directory: "/tutorials/06-instant-translator"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "pip"
+    directory: "/tutorials/07-model-arena"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "pip"
+    directory: "/tutorials/08-flux-artist"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "pip"
+    directory: "/tutorials/09-voice-summarizer"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "pip"
+    directory: "/tutorials/10-ai-council"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
