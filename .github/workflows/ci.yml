@@ -1,0 +1,83 @@
+name: Deploy to HF Space
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      space_id:
+        description: "Target HF Space repo id (e.g. username/space-name)"
+        required: false
+        type: string
+      space_subdir:
+        description: "Folder to deploy (default: tutorials/01-sentiment-explorer)"
+        required: false
+        type: string
+
+concurrency:
+  group: deploy-hf-space
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve target
+        run: |
+          SPACE_ID="${{ github.event_name == 'workflow_dispatch' && github.event.inputs.space_id || secrets.HF_SPACE_ID }}"
+          SPACE_SUBDIR="${{ github.event_name == 'workflow_dispatch' && github.event.inputs.space_subdir || secrets.HF_SPACE_SUBDIR || 'tutorials/01-sentiment-explorer' }}"
+          echo "SPACE_ID=${SPACE_ID}" >> "$GITHUB_ENV"
+          echo "SPACE_SUBDIR=${SPACE_SUBDIR}" >> "$GITHUB_ENV"
+          if [ -z "${SPACE_ID}" ]; then
+            echo "SPACE_ID is required. Set secret HF_SPACE_ID or provide workflow input."
+            exit 1
+          fi
+
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: python -m pip install --upgrade pip huggingface_hub
+
+      - name: Deploy folder to Space
+        env:
+          HF_ENDPOINT: https://huggingface.co
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from huggingface_hub import upload_folder, HfApi
+
+          space_id = os.environ["SPACE_ID"]
+          subdir = os.environ["SPACE_SUBDIR"]
+          token = os.environ["HF_TOKEN"]
+
+          folder = Path(subdir).resolve()
+          if not folder.exists():
+            raise SystemExit(f"Folder not found: {folder}")
+
+          commit_message = f"Sync from GitHub: {subdir}"
+          print(f"Uploading {folder} to space {space_id}...")
+          upload_folder(
+            repo_id=space_id,
+            repo_type="space",
+            folder_path=str(folder),
+            token=token,
+            commit_message=commit_message,
+            delete_operations=True,
+          )
+          HfApi(token=token).request_space_hardware(space_id, "cpu-basic")
+          print("Upload complete.")
+          PY
+
