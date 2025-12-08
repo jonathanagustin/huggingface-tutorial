@@ -15,10 +15,11 @@ license: mit
 Analyze the emotional tone of any text using DistilBERT via the HuggingFace Inference API.
 
 ## Features
+
 - Real-time sentiment analysis
 - Confidence scores with visual feedback
 - No model downloads - uses API
 
 ## Setup
-Add your `HF_TOKEN` as a Secret in Space Settings.
 
+Add your `HF_TOKEN` as a Secret in Space Settings.
