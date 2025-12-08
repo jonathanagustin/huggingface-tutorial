@@ -26,7 +26,7 @@ def classify(image, labels_text: str) -> dict:
         return {"Error": str(e)}
 
 
-with gr.Blocks() as demo:
+with gr.Blocks(title="Image Detective") as demo:
     gr.Markdown("# 🔍 Image Detective\nUpload an image and define your own categories!")
 
     with gr.Row(equal_height=True):
@@ -53,4 +53,4 @@ with gr.Blocks() as demo:
     )
 
 demo.queue()
-demo.launch(title="Image Detective", show_api=False)
+demo.launch()

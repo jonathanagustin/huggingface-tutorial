@@ -26,7 +26,7 @@ def analyze(text: str) -> tuple[str, dict]:
         return f"❌ Error: {e}", {}
 
 
-with gr.Blocks() as demo:
+with gr.Blocks(title="Sentiment Explorer") as demo:
     gr.Markdown("# 🎭 Sentiment Explorer\nType anything and see if it's positive or negative!")
 
     inp = gr.Textbox(
@@ -54,4 +54,4 @@ with gr.Blocks() as demo:
     )
 
 demo.queue()
-demo.launch(title="Sentiment Explorer", show_api=False)
+demo.launch()

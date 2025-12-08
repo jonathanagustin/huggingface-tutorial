@@ -24,7 +24,7 @@ def generate(prompt: str, max_tokens: int, temperature: float) -> str:
         return f"❌ Error: {e}"
 
 
-with gr.Blocks() as demo:
+with gr.Blocks(title="Text Playground") as demo:
     gr.Markdown("# ✍️ Text Playground\nGenerate creative text with powerful language models!")
 
     prompt = gr.Textbox(
@@ -60,4 +60,4 @@ with gr.Blocks() as demo:
     )
 
 demo.queue()
-demo.launch(title="Text Playground", show_api=False)
+demo.launch()

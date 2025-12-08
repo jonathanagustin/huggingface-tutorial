@@ -30,7 +30,7 @@ def translate(text: str, language_pair: str) -> str:
         return f"❌ Error: {e}"
 
 
-with gr.Blocks() as demo:
+with gr.Blocks(title="Instant Translator") as demo:
     gr.Markdown("# 🌍 Instant Translator\nTranslate text between languages instantly!")
 
     with gr.Row(equal_height=True):
@@ -68,4 +68,4 @@ with gr.Blocks() as demo:
     )
 
 demo.queue()
-demo.launch(title="Instant Translator", show_api=False)
+demo.launch()

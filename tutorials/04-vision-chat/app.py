@@ -41,7 +41,7 @@ def answer_question(image, question: str):
         return f"❌ Error: {e}"
 
 
-with gr.Blocks() as demo:
+with gr.Blocks(title="Vision Chat") as demo:
     gr.Markdown("# 👁️ Vision Chat\nUpload an image, get a caption, and ask questions about it!")
 
     with gr.Row(equal_height=True):
@@ -68,4 +68,4 @@ with gr.Blocks() as demo:
     )
 
 demo.queue()
-demo.launch(title="Vision Chat", show_api=False)
+demo.launch()
