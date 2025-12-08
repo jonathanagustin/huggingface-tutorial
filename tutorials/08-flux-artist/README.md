@@ -27,4 +27,3 @@ Add your `HF_TOKEN` as a Secret in Space Settings.
 ## Environment Variables
 
 - `MODEL_ID`: Image model (default: black-forest-labs/FLUX.1-schnell)
-

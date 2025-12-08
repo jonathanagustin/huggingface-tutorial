@@ -12,7 +12,8 @@ license: mit
 
 # 🎭 Sentiment Explorer
 
-Analyze the emotional tone of any text using DistilBERT via the HuggingFace Inference API.
+Analyze the emotional tone of any text using DistilBERT via the HuggingFace
+Inference API.
 
 ## Features
 

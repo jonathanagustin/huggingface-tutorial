@@ -29,4 +29,3 @@ Add your `HF_TOKEN` as a Secret in Space Settings.
 - `MODEL_1`: First model (default: Qwen/Qwen2.5-72B-Instruct)
 - `MODEL_2`: Second model (default: meta-llama/Llama-3.2-3B-Instruct)
 - `MODEL_3`: Third model (default: HuggingFaceH4/zephyr-7b-beta)
-

@@ -36,4 +36,3 @@ Add your `HF_TOKEN` as a Secret in Space Settings.
 - `ANALYST_MODEL`: default Qwen/Qwen2.5-72B-Instruct
 - `CREATIVE_MODEL`: default HuggingFaceH4/zephyr-7b-beta
 - `PRAGMATIST_MODEL`: default meta-llama/Llama-3.2-3B-Instruct
-

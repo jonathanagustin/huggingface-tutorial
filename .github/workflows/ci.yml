@@ -80,4 +80,3 @@ jobs:
           HfApi(token=token).request_space_hardware(space_id, "cpu-basic")
           print("Upload complete.")
           PY
-

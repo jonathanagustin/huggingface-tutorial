@@ -9,7 +9,7 @@ Fun, beginner-friendly Gradio apps using HuggingFace models.
 ### Basics
 
 | # | Name | What it does | Demo |
-|---|------|--------------|------|
+| --- | ---- | ------------ | ---- |
 | 01 | [Sentiment Explorer](tutorials/01-sentiment-explorer/) | Analyze text emotions | [▶️ Try it](https://jonathanagustin-sentiment-explorer.hf.space) |
 | 02 | [Image Detective](tutorials/02-image-detective/) | Zero-shot image classification | [▶️ Try it](https://jonathanagustin-image-detective.hf.space) |
 | 03 | [Whisper Transcriber](tutorials/03-whisper-transcriber/) | Speech-to-text | [▶️ Try it](https://jonathanagustin-whisper-transcriber.hf.space) |
@@ -20,7 +20,7 @@ Fun, beginner-friendly Gradio apps using HuggingFace models.
 ### Advanced
 
 | # | Name | What it does | Demo |
-|---|------|--------------|------|
+| --- | ---- | ------------ | ---- |
 | 07 | [Model Arena](tutorials/07-model-arena/) | Compare LLMs side-by-side | [▶️ Try it](https://jonathanagustin-model-arena.hf.space) |
 | 08 | [FLUX Artist](tutorials/08-flux-artist/) | AI image generation | [▶️ Try it](https://jonathanagustin-flux-artist.hf.space) |
 | 09 | [Voice Summarizer](tutorials/09-voice-summarizer/) | Audio → Transcript → Summary | [▶️ Try it](https://jonathanagustin-voice-summarizer.hf.space) |
@@ -75,22 +75,30 @@ Get a free token at <https://huggingface.co/settings/tokens>
 
 All models are configurable via env vars:
 
-| App | Variable | Default |
-|-----|----------|---------|
-| Sentiment | `MODEL_ID` | `distilbert/distilbert-base-uncased-finetuned-sst-2-english` |
-| Image | `MODEL_ID` | `openai/clip-vit-base-patch32` |
-| Whisper | `MODEL_ID` | `openai/whisper-large-v3-turbo` |
-| Vision | `CAPTION_MODEL`, `VQA_MODEL` | `Salesforce/blip-*`, `dandelin/vilt-*` |
-| Text | `MODEL_ID` | `Qwen/Qwen2.5-72B-Instruct` |
-| Translator | `MODEL_EN_FR`, etc. | `Helsinki-NLP/opus-mt-*` |
-| Arena | `MODEL_1`, `MODEL_2`, `MODEL_3` | Various LLMs |
-| FLUX | `MODEL_ID` | `black-forest-labs/FLUX.1-schnell` |
-| Voice | `WHISPER_MODEL`, `LLM_MODEL` | Whisper + Qwen |
-| Council | `ANALYST_MODEL`, `CREATIVE_MODEL`, `PRAGMATIST_MODEL` | Various LLMs |
+- Sentiment: `MODEL_ID`
+  (default: `distilbert/distilbert-base-uncased-finetuned-sst-2-english`)
+- Image: `MODEL_ID`
+  (default: `openai/clip-vit-base-patch32`)
+- Whisper: `MODEL_ID`
+  (default: `openai/whisper-large-v3-turbo`)
+- Vision: `CAPTION_MODEL`, `VQA_MODEL`
+  (default: `Salesforce/blip-*`, `dandelin/vilt-*`)
+- Text: `MODEL_ID`
+  (default: `Qwen/Qwen2.5-72B-Instruct`)
+- Translator: `MODEL_EN_FR`, etc.
+  (default: `Helsinki-NLP/opus-mt-*`)
+- Arena: `MODEL_1`, `MODEL_2`, `MODEL_3`
+  (default: various LLMs)
+- FLUX: `MODEL_ID`
+  (default: `black-forest-labs/FLUX.1-schnell`)
+- Voice: `WHISPER_MODEL`, `LLM_MODEL`
+  (default: Whisper + Qwen)
+- Council: `ANALYST_MODEL`, `CREATIVE_MODEL`, `PRAGMATIST_MODEL`
+  (default: various LLMs)
 
 ## 📁 Structure
 
-```
+```text
 tutorials/
 ├── 01-sentiment-explorer/   # Text classification
 ├── 02-image-detective/      # Zero-shot image classification

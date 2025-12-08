@@ -15,10 +15,11 @@ license: mit
 Transcribe speech to text using OpenAI's Whisper via the HuggingFace Inference API.
 
 ## Features
+
 - Record audio directly in browser
 - Upload audio files
 - No model downloads - uses API
 
 ## Setup
-Add your `HF_TOKEN` as a Secret in Space Settings.
 
+Add your `HF_TOKEN` as a Secret in Space Settings.

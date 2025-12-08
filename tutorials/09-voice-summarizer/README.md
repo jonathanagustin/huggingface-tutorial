@@ -29,4 +29,3 @@ Add your `HF_TOKEN` as a Secret in Space Settings.
 
 - `WHISPER_MODEL`: Transcription model (default: openai/whisper-large-v3-turbo)
 - `LLM_MODEL`: Summary model (default: Qwen/Qwen2.5-72B-Instruct)
-
