@@ -44,13 +44,5 @@ with gr.Blocks(title="Image Detective") as demo:
     btn.click(classify, inputs=[img_input, labels_input], outputs=output)
     labels_input.submit(classify, inputs=[img_input, labels_input], outputs=output)
 
-    gr.Examples(
-        examples=[
-            ["https://huggingface.co/datasets/mishig/sample_images/resolve/main/zebra.jpg", "zebra, horse, giraffe, elephant"],
-            ["https://huggingface.co/datasets/mishig/sample_images/resolve/main/parrots.png", "parrot, toucan, flamingo, penguin"],
-        ],
-        inputs=[img_input, labels_input],
-    )
-
 demo.queue()
 demo.launch()

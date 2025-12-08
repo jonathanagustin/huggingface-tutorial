@@ -59,13 +59,5 @@ with gr.Blocks(title="Vision Chat") as demo:
     ask_btn.click(answer_question, inputs=[img, question], outputs=answer_out)
     question.submit(answer_question, inputs=[img, question], outputs=answer_out)
 
-    gr.Examples(
-        examples=[
-            ["https://huggingface.co/datasets/mishig/sample_images/resolve/main/zebra.jpg", "What animal is this?"],
-            ["https://huggingface.co/datasets/mishig/sample_images/resolve/main/parrots.png", "How many birds?"],
-        ],
-        inputs=[img, question],
-    )
-
 demo.queue()
 demo.launch()
