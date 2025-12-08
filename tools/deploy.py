@@ -16,14 +16,12 @@ from huggingface_hub.utils import HfHubHTTPError
 
 OWNER = "jonathanagustin"
 SPACE_FOLDERS: Dict[str, str] = {
-    # Existing spaces
     "sentiment-explorer": "tutorials/01-sentiment-explorer",
     "image-detective": "tutorials/02-image-detective",
     "whisper-transcriber": "tutorials/03-whisper-transcriber",
     "vision-chat": "tutorials/04-vision-chat",
     "text-playground": "tutorials/05-text-playground",
     "instant-translator": "tutorials/06-instant-translator",
-    # Newer spaces
     "model-arena": "tutorials/07-model-arena",
     "flux-artist": "tutorials/08-flux-artist",
     "voice-summarizer": "tutorials/09-voice-summarizer",
