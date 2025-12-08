@@ -21,13 +21,6 @@ logger.info(f"MODEL_ID: {MODEL_ID}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
-# Dark mode JS
-DARK_MODE_JS = """
-function() {
-    document.body.classList.add('dark');
-    document.querySelector('gradio-app').style.backgroundColor = 'var(--background-fill-primary)';
-}
-"""
 
 
 def analyze(text: str) -> tuple[str, dict]:
@@ -55,7 +48,7 @@ def analyze(text: str) -> tuple[str, dict]:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Sentiment Explorer", theme=gr.themes.Soft(primary_hue="orange"), js=DARK_MODE_JS) as demo:
+with gr.Blocks(title="Sentiment Explorer") as demo:
     gr.Markdown("# 🎭 Sentiment Explorer\nType anything and see if it's positive or negative!")
 
     inp = gr.Textbox(

@@ -23,13 +23,6 @@ logger.info(f"VQA_MODEL: {VQA_MODEL}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
-# Dark mode JS
-DARK_MODE_JS = """
-function() {
-    document.body.classList.add('dark');
-    document.querySelector('gradio-app').style.backgroundColor = 'var(--background-fill-primary)';
-}
-"""
 
 
 def caption_image(image):
@@ -74,7 +67,7 @@ def answer_question(image, question: str):
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Vision Chat", theme=gr.themes.Soft(primary_hue="purple"), js=DARK_MODE_JS) as demo:
+with gr.Blocks(title="Vision Chat") as demo:
     gr.Markdown("# 👁️ Vision Chat\nUpload an image, get a caption, and ask questions about it!")
 
     with gr.Row(equal_height=True):
