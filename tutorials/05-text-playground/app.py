@@ -24,16 +24,17 @@ def generate(prompt: str, max_tokens: int, temperature: float) -> str:
         return f"❌ Error: {e}"
 
 
-with gr.Blocks(title="Text Playground") as demo:
+with gr.Blocks() as demo:
     gr.Markdown("# ✍️ Text Playground\nGenerate creative text with powerful language models!")
 
     prompt = gr.Textbox(
         label="Your prompt",
         placeholder="Write a haiku about coding...",
         lines=3,
+        autofocus=True,
     )
 
-    with gr.Row():
+    with gr.Row(equal_height=True):
         max_tokens = gr.Slider(
             minimum=10, maximum=200, value=100, step=10,
             label="Max tokens"
@@ -47,6 +48,7 @@ with gr.Blocks(title="Text Playground") as demo:
     btn = gr.Button("Generate ✨", variant="primary")
 
     btn.click(generate, inputs=[prompt, max_tokens, temperature], outputs=output)
+    prompt.submit(generate, inputs=[prompt, max_tokens, temperature], outputs=output)
 
     gr.Examples(
         examples=[
@@ -58,5 +60,4 @@ with gr.Blocks(title="Text Playground") as demo:
     )
 
 demo.queue()
-demo.launch()
-
+demo.launch(title="Text Playground", show_api=False)

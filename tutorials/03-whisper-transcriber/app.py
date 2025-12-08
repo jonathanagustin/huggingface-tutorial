@@ -22,10 +22,10 @@ def transcribe(audio) -> str:
         return f"❌ Error: {e}"
 
 
-with gr.Blocks(title="Whisper Transcriber") as demo:
+with gr.Blocks() as demo:
     gr.Markdown("# 🎙️ Whisper Transcriber\nRecord your voice or upload an audio file to get a transcription.")
 
-    with gr.Row():
+    with gr.Row(equal_height=True):
         with gr.Column():
             mic = gr.Audio(sources=["microphone"], type="filepath", label="🎤 Record")
         with gr.Column():
@@ -41,5 +41,4 @@ with gr.Blocks(title="Whisper Transcriber") as demo:
     btn_upload.click(transcribe, inputs=upload, outputs=output)
 
 demo.queue()
-demo.launch()
-
+demo.launch(title="Whisper Transcriber", show_api=False)

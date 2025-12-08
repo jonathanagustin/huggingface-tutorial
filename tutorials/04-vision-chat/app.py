@@ -41,10 +41,10 @@ def answer_question(image, question: str):
         return f"❌ Error: {e}"
 
 
-with gr.Blocks(title="Vision Chat") as demo:
+with gr.Blocks() as demo:
     gr.Markdown("# 👁️ Vision Chat\nUpload an image, get a caption, and ask questions about it!")
 
-    with gr.Row():
+    with gr.Row(equal_height=True):
         with gr.Column(scale=1):
             img = gr.Image(type="pil", label="📷 Your Image")
             caption_btn = gr.Button("✨ Generate Caption", variant="primary")
@@ -57,6 +57,7 @@ with gr.Blocks(title="Vision Chat") as demo:
 
     caption_btn.click(caption_image, inputs=img, outputs=caption_out)
     ask_btn.click(answer_question, inputs=[img, question], outputs=answer_out)
+    question.submit(answer_question, inputs=[img, question], outputs=answer_out)
 
     gr.Examples(
         examples=[
@@ -67,5 +68,4 @@ with gr.Blocks(title="Vision Chat") as demo:
     )
 
 demo.queue()
-demo.launch()
-
+demo.launch(title="Vision Chat", show_api=False)

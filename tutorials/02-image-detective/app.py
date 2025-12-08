@@ -26,10 +26,10 @@ def classify(image, labels_text: str) -> dict:
         return {"Error": str(e)}
 
 
-with gr.Blocks(title="Image Detective") as demo:
+with gr.Blocks() as demo:
     gr.Markdown("# 🔍 Image Detective\nUpload an image and define your own categories!")
 
-    with gr.Row():
+    with gr.Row(equal_height=True):
         with gr.Column(scale=1):
             img_input = gr.Image(type="pil", label="Upload or drop an image")
             labels_input = gr.Textbox(
@@ -42,6 +42,7 @@ with gr.Blocks(title="Image Detective") as demo:
             output = gr.Label(label="Predictions", num_top_classes=5)
 
     btn.click(classify, inputs=[img_input, labels_input], outputs=output)
+    labels_input.submit(classify, inputs=[img_input, labels_input], outputs=output)
 
     gr.Examples(
         examples=[
@@ -52,5 +53,4 @@ with gr.Blocks(title="Image Detective") as demo:
     )
 
 demo.queue()
-demo.launch()
-
+demo.launch(title="Image Detective", show_api=False)

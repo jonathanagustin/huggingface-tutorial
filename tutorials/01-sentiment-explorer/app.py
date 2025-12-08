@@ -26,22 +26,23 @@ def analyze(text: str) -> tuple[str, dict]:
         return f"❌ Error: {e}", {}
 
 
-with gr.Blocks(title="Sentiment Explorer") as demo:
+with gr.Blocks() as demo:
     gr.Markdown("# 🎭 Sentiment Explorer\nType anything and see if it's positive or negative!")
 
-    with gr.Row():
-        inp = gr.Textbox(
-            label="Your text",
-            placeholder="I absolutely love learning about AI!",
-            lines=3,
-        )
+    inp = gr.Textbox(
+        label="Your text",
+        placeholder="I absolutely love learning about AI!",
+        lines=3,
+        autofocus=True,
+    )
 
-    with gr.Row():
+    with gr.Row(equal_height=True):
         result_label = gr.Textbox(label="Verdict", interactive=False)
         confidence = gr.Label(label="Confidence")
 
     btn = gr.Button("Analyze", variant="primary")
     btn.click(analyze, inputs=inp, outputs=[result_label, confidence])
+    inp.submit(analyze, inputs=inp, outputs=[result_label, confidence])
 
     gr.Examples(
         examples=[
@@ -53,5 +54,4 @@ with gr.Blocks(title="Sentiment Explorer") as demo:
     )
 
 demo.queue()
-demo.launch()
-
+demo.launch(title="Sentiment Explorer", show_api=False)

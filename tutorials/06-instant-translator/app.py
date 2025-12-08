@@ -30,15 +30,16 @@ def translate(text: str, language_pair: str) -> str:
         return f"❌ Error: {e}"
 
 
-with gr.Blocks(title="Instant Translator") as demo:
+with gr.Blocks() as demo:
     gr.Markdown("# 🌍 Instant Translator\nTranslate text between languages instantly!")
 
-    with gr.Row():
+    with gr.Row(equal_height=True):
         with gr.Column():
             input_text = gr.Textbox(
                 label="Source text",
                 placeholder="Hello, how are you today?",
                 lines=4,
+                autofocus=True,
             )
             language_pair = gr.Dropdown(
                 choices=list(LANGUAGE_PAIRS.keys()),
@@ -55,6 +56,7 @@ with gr.Blocks(title="Instant Translator") as demo:
             )
 
     btn.click(translate, inputs=[input_text, language_pair], outputs=output_text)
+    input_text.submit(translate, inputs=[input_text, language_pair], outputs=output_text)
 
     gr.Examples(
         examples=[
@@ -66,5 +68,4 @@ with gr.Blocks(title="Instant Translator") as demo:
     )
 
 demo.queue()
-demo.launch()
-
+demo.launch(title="Instant Translator", show_api=False)
