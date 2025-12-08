@@ -1,77 +1,62 @@
 # 🤗 HuggingFace + Gradio 6 Tutorials
 
-Fun, beginner-friendly tutorials for running inference with HuggingFace models via beautiful Gradio 6 apps.
+Fun, beginner-friendly tutorials for running inference with HuggingFace models via Gradio apps.
 
-**✨ No model downloads required!** All tutorials use the HuggingFace Inference API to query models remotely.
-
-## 🚀 Quick Start (with uv)
-
-```bash
-# Install uv if you haven't
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Create venv and install deps
-uv venv
-source .venv/bin/activate  # or `.venv\Scripts\activate` on Windows
-uv pip install -r requirements.txt
-```
+**✨ No model downloads!** All tutorials use the HuggingFace Inference API.
 
 ## 📚 Tutorials
 
-| # | Name | What it does | API Model |
-|---|------|--------------|-----------|
-| 01 | [Sentiment Explorer](tutorials/01-sentiment-explorer/) | Analyze text emotions | DistilBERT |
-| 02 | [Image Detective](tutorials/02-image-detective/) | Zero-shot image classification | CLIP |
-| 03 | [Whisper Transcriber](tutorials/03-whisper-transcriber/) | Speech-to-text | Whisper |
-| 04 | [Vision Chat](tutorials/04-vision-chat/) | Image captioning & visual Q&A | BLIP + ViLT |
-| 05 | [Text Playground](tutorials/05-text-playground/) | Creative text generation | Zephyr-7B |
-| 06 | [Instant Translator](tutorials/06-instant-translator/) | Multi-language translation | MarianMT |
+| # | Name | What it does |
+|---|------|--------------|
+| 01 | [Sentiment Explorer](tutorials/01-sentiment-explorer/) | Analyze text emotions with DistilBERT |
+| 02 | [Image Detective](tutorials/02-image-detective/) | Zero-shot image classification with CLIP |
+| 03 | [Whisper Transcriber](tutorials/03-whisper-transcriber/) | Speech-to-text with Whisper |
+| 04 | [Vision Chat](tutorials/04-vision-chat/) | Image captioning & visual Q&A |
+| 05 | [Text Playground](tutorials/05-text-playground/) | Creative text generation with Zephyr |
+| 06 | [Instant Translator](tutorials/06-instant-translator/) | Multi-language translation |
 
-## 🏃 Running a Tutorial
+## 🚀 Deploy to HuggingFace Spaces
 
-Open the notebook in Jupyter and run the cells:
+Each tutorial folder contains:
+- `app.py` - the Gradio app
+- `requirements.txt` - dependencies
+- `notebook.ipynb` - interactive tutorial
+
+**To deploy:**
+1. Go to [huggingface.co/new-space](https://huggingface.co/new-space)
+2. Select **Gradio** as the SDK
+3. Drag & drop `app.py` and `requirements.txt` from any tutorial folder
+4. Add your `HF_TOKEN` in Space Settings → Secrets
+5. Done! Your app is live.
+
+## 🏃 Run Locally
 
 ```bash
 cd tutorials/01-sentiment-explorer
-jupyter notebook notebook.ipynb
-```
-
-Or launch directly with Python (extract the code first):
-
-```bash
-# Each notebook has a pip install cell + main code cell
-# Run them in order in your Python environment
-```
-
-## 💡 How It Works
-
-These tutorials use `huggingface_hub.InferenceClient` to query models via the free HuggingFace Inference API:
-
-```python
-from huggingface_hub import InferenceClient
-
-client = InferenceClient()
-result = client.text_classification("I love this!", model="distilbert-base-uncased-finetuned-sst-2-english")
-```
-
-**Benefits:**
-- ⚡ No model downloads (models run on HF servers)
-- 🪶 Lightweight dependencies (just `gradio` + `huggingface_hub`)
-- 🆓 Free tier available (rate-limited)
-- 🔑 Optional: Set `HF_TOKEN` env var for higher rate limits
-
-## 🔑 API Token (Optional)
-
-For higher rate limits, create a free token at https://huggingface.co/settings/tokens and set it:
-
-```bash
+uv venv && source .venv/bin/activate
+uv pip install -r requirements.txt
 export HF_TOKEN=hf_your_token_here
+python app.py
 ```
 
-## 🧹 Cleanup
+Or open the `notebook.ipynb` in Jupyter for an interactive walkthrough.
 
-No model cache to clean up! Just deactivate the venv:
+## 🔑 API Token
 
-```bash
-deactivate
+Get a free token at https://huggingface.co/settings/tokens
+
+- **Local**: `export HF_TOKEN=hf_...`
+- **HF Spaces**: Add as a Secret in Space Settings
+
+## 📁 Structure
+
+```
+tutorials/
+├── 01-sentiment-explorer/
+│   ├── app.py           # Ready for HF Spaces
+│   ├── requirements.txt # Dependencies
+│   └── notebook.ipynb   # Tutorial notebook
+├── 02-image-detective/
+│   └── ...
+└── ...
 ```
