@@ -1,8 +1,8 @@
 # 🤗 HuggingFace + Gradio 6 Tutorials
 
-Fun, beginner-friendly tutorials for running inference with HuggingFace models via Gradio apps.
+Fun, beginner-friendly Gradio apps using HuggingFace models.
 
-**✨ No model downloads!** All tutorials use the HuggingFace Inference API.
+**✨ No model downloads!** All apps use the HuggingFace Inference API.
 
 ## 📚 Tutorials
 
@@ -20,12 +20,12 @@ Fun, beginner-friendly tutorials for running inference with HuggingFace models v
 Each tutorial folder contains:
 - `app.py` - the Gradio app
 - `requirements.txt` - dependencies
-- `notebook.ipynb` - interactive tutorial
+- `README.md` - Space configuration (frontmatter)
 
 **To deploy:**
 1. Go to [huggingface.co/new-space](https://huggingface.co/new-space)
 2. Select **Gradio** as the SDK
-3. Drag & drop `app.py` and `requirements.txt` from any tutorial folder
+3. Drag & drop the contents of any tutorial folder
 4. Add your `HF_TOKEN` in Space Settings → Secrets
 5. Done! Your app is live.
 
@@ -39,8 +39,6 @@ export HF_TOKEN=hf_your_token_here
 python app.py
 ```
 
-Or open the `notebook.ipynb` in Jupyter for an interactive walkthrough.
-
 ## 🔑 API Token
 
 Get a free token at https://huggingface.co/settings/tokens
@@ -53,9 +51,9 @@ Get a free token at https://huggingface.co/settings/tokens
 ```
 tutorials/
 ├── 01-sentiment-explorer/
-│   ├── app.py           # Ready for HF Spaces
+│   ├── app.py           # Gradio app
 │   ├── requirements.txt # Dependencies
-│   └── notebook.ipynb   # Tutorial notebook
+│   └── README.md        # HF Spaces config
 ├── 02-image-detective/
 │   └── ...
 └── ...
