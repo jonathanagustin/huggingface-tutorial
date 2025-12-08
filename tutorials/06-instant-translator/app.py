@@ -19,14 +19,6 @@ logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
-# Force dark mode
-FORCE_DARK_MODE = """
-function() {
-    if (document.querySelectorAll('.dark').length === 0) {
-        document.querySelector('body').classList.add('dark');
-    }
-}
-"""
 
 # Language pairs with their MarianMT models (configurable via env vars)
 LANGUAGE_PAIRS = {
@@ -61,7 +53,7 @@ def translate(text: str, language_pair: str) -> str:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Instant Translator", js=FORCE_DARK_MODE) as demo:
+with gr.Blocks(title="Instant Translator") as demo:
     gr.Markdown("# 🌍 Instant Translator\nTranslate text between languages instantly!")
 
     with gr.Row(equal_height=True):

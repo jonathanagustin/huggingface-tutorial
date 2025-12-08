@@ -21,14 +21,6 @@ logger.info(f"MODEL_ID: {MODEL_ID}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
-# Force dark mode
-FORCE_DARK_MODE = """
-function() {
-    if (document.querySelectorAll('.dark').length === 0) {
-        document.querySelector('body').classList.add('dark');
-    }
-}
-"""
 
 
 def transcribe(audio) -> str:
@@ -51,7 +43,7 @@ def transcribe(audio) -> str:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Whisper Transcriber", js=FORCE_DARK_MODE) as demo:
+with gr.Blocks(title="Whisper Transcriber") as demo:
     gr.Markdown("# 🎙️ Whisper Transcriber\nRecord your voice or upload an audio file to get a transcription.")
 
     with gr.Row(equal_height=True):
