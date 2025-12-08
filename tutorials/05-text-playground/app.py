@@ -11,9 +11,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Get token from environment (set in HF Space secrets)
+# Environment variables for configuration
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
+MODEL_ID = os.environ.get("MODEL_ID", "Qwen/Qwen2.5-72B-Instruct")
+DEFAULT_MAX_TOKENS = int(os.environ.get("DEFAULT_MAX_TOKENS", "100"))
+DEFAULT_TEMPERATURE = float(os.environ.get("DEFAULT_TEMPERATURE", "0.7"))
+
 logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
+logger.info(f"MODEL_ID: {MODEL_ID}")
+logger.info(f"DEFAULT_MAX_TOKENS: {DEFAULT_MAX_TOKENS}")
+logger.info(f"DEFAULT_TEMPERATURE: {DEFAULT_TEMPERATURE}")
 
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
@@ -29,16 +36,16 @@ function() {
 
 def generate(prompt: str, max_tokens: int, temperature: float) -> str:
     """Generate text from prompt."""
-    logger.info(f"generate() called, prompt length: {len(prompt)}, max_tokens: {max_tokens}, temp: {temperature}")
+    logger.info(f"generate() called | prompt_len={len(prompt)} | max_tokens={max_tokens} | temp={temperature}")
     
     if not prompt.strip():
         logger.warning("Empty prompt received")
         return "✏️ Enter a prompt!"
     
     try:
-        logger.info("Calling chat.completions API...")
+        logger.info(f"Calling chat.completions | model={MODEL_ID}")
         response = client.chat.completions.create(
-            model="HuggingFaceH4/zephyr-7b-beta",
+            model=MODEL_ID,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=max_tokens,
             temperature=temperature,
@@ -65,11 +72,11 @@ with gr.Blocks(title="Text Playground", theme=gr.themes.Soft(primary_hue="pink")
 
     with gr.Row(equal_height=True):
         max_tokens = gr.Slider(
-            minimum=10, maximum=200, value=100, step=10,
+            minimum=10, maximum=500, value=DEFAULT_MAX_TOKENS, step=10,
             label="Max tokens"
         )
         temperature = gr.Slider(
-            minimum=0.1, maximum=1.5, value=0.7, step=0.1,
+            minimum=0.1, maximum=1.5, value=DEFAULT_TEMPERATURE, step=0.1,
             label="Temperature (creativity)"
         )
 

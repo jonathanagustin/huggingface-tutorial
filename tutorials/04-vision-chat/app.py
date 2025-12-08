@@ -11,9 +11,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Get token from environment (set in HF Space secrets)
+# Environment variables for configuration
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
+CAPTION_MODEL = os.environ.get("CAPTION_MODEL", "Salesforce/blip-image-captioning-base")
+VQA_MODEL = os.environ.get("VQA_MODEL", "dandelin/vilt-b32-finetuned-vqa")
+
 logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
+logger.info(f"CAPTION_MODEL: {CAPTION_MODEL}")
+logger.info(f"VQA_MODEL: {VQA_MODEL}")
 
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
@@ -29,18 +34,15 @@ function() {
 
 def caption_image(image):
     """Generate a caption for the image."""
-    logger.info(f"caption_image() called, image: {image is not None}")
+    logger.info(f"caption_image() called | image={image is not None}")
     
     if image is None:
         logger.warning("No image provided")
         return "📷 Upload an image first!"
     
     try:
-        logger.info("Calling image_to_text API...")
-        result = client.image_to_text(
-            image,
-            model="Salesforce/blip-image-captioning-base",
-        )
+        logger.info(f"Calling image_to_text | model={CAPTION_MODEL}")
+        result = client.image_to_text(image, model=CAPTION_MODEL)
         logger.info(f"Caption: {result.generated_text[:100]}")
         return result.generated_text
     except Exception as e:
@@ -50,7 +52,7 @@ def caption_image(image):
 
 def answer_question(image, question: str):
     """Answer a question about the image."""
-    logger.info(f"answer_question() called, image: {image is not None}, question: {question[:50] if question else 'None'}")
+    logger.info(f"answer_question() called | image={image is not None} | question={question[:30] if question else 'None'}")
     
     if image is None:
         logger.warning("No image provided")
@@ -60,12 +62,8 @@ def answer_question(image, question: str):
         return "❓ Ask a question!"
     
     try:
-        logger.info("Calling visual_question_answering API...")
-        result = client.visual_question_answering(
-            image=image,
-            question=question,
-            model="dandelin/vilt-b32-finetuned-vqa",
-        )
+        logger.info(f"Calling visual_question_answering | model={VQA_MODEL}")
+        result = client.visual_question_answering(image=image, question=question, model=VQA_MODEL)
         top = result[0]
         logger.info(f"Answer: {top.answer} ({top.score:.1%})")
         return f"🤖 {top.answer} (confidence: {top.score:.1%})"

@@ -11,9 +11,13 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Get token from environment (set in HF Space secrets)
+# Environment variables for configuration
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
+MODEL_ID = os.environ.get("MODEL_ID", "openai/clip-vit-base-patch32")
+DEFAULT_LABELS = os.environ.get("DEFAULT_LABELS", "cat, dog, bird, car, person")
+
 logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
+logger.info(f"MODEL_ID: {MODEL_ID}")
 
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
@@ -29,7 +33,7 @@ function() {
 
 def classify(image, labels_text: str) -> dict:
     """Classify image against user-provided labels."""
-    logger.info(f"classify() called, image: {image is not None}, labels: {labels_text[:50] if labels_text else 'None'}")
+    logger.info(f"classify() called | image={image is not None} | labels={labels_text[:30] if labels_text else 'None'}")
     
     if image is None:
         logger.warning("No image provided")
@@ -37,16 +41,12 @@ def classify(image, labels_text: str) -> dict:
     
     labels = [l.strip() for l in labels_text.split(",") if l.strip()]
     if not labels:
-        labels = ["cat", "dog", "bird", "car", "person"]
-    logger.info(f"Using labels: {labels}")
+        labels = [l.strip() for l in DEFAULT_LABELS.split(",")]
+    logger.info(f"Labels: {labels}")
     
     try:
-        logger.info("Calling zero_shot_image_classification API...")
-        results = client.zero_shot_image_classification(
-            image,
-            candidate_labels=labels,
-            model="openai/clip-vit-base-patch32",
-        )
+        logger.info(f"Calling zero_shot_image_classification | model={MODEL_ID}")
+        results = client.zero_shot_image_classification(image, candidate_labels=labels, model=MODEL_ID)
         output = {r.label: r.score for r in results}
         logger.info(f"Results: {output}")
         return output
@@ -66,7 +66,7 @@ with gr.Blocks(title="Image Detective", theme=gr.themes.Soft(primary_hue="blue")
             labels_input = gr.Textbox(
                 label="Categories (comma-separated)",
                 placeholder="cat, dog, bird, car",
-                value="cat, dog, bird, car, person",
+                value=DEFAULT_LABELS,
             )
             btn = gr.Button("Classify!", variant="primary")
         with gr.Column(scale=1):

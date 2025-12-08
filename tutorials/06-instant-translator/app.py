@@ -11,8 +11,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Get token from environment (set in HF Space secrets)
+# Environment variables for configuration
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
+
 logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
 
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
@@ -26,21 +27,21 @@ function() {
 }
 """
 
-# Language pairs with their MarianMT models
+# Language pairs with their MarianMT models (configurable via env vars)
 LANGUAGE_PAIRS = {
-    "English → French": "Helsinki-NLP/opus-mt-en-fr",
-    "English → Spanish": "Helsinki-NLP/opus-mt-en-es",
-    "English → German": "Helsinki-NLP/opus-mt-en-de",
-    "French → English": "Helsinki-NLP/opus-mt-fr-en",
-    "Spanish → English": "Helsinki-NLP/opus-mt-es-en",
-    "German → English": "Helsinki-NLP/opus-mt-de-en",
+    "English → French": os.environ.get("MODEL_EN_FR", "Helsinki-NLP/opus-mt-en-fr"),
+    "English → Spanish": os.environ.get("MODEL_EN_ES", "Helsinki-NLP/opus-mt-en-es"),
+    "English → German": os.environ.get("MODEL_EN_DE", "Helsinki-NLP/opus-mt-en-de"),
+    "French → English": os.environ.get("MODEL_FR_EN", "Helsinki-NLP/opus-mt-fr-en"),
+    "Spanish → English": os.environ.get("MODEL_ES_EN", "Helsinki-NLP/opus-mt-es-en"),
+    "German → English": os.environ.get("MODEL_DE_EN", "Helsinki-NLP/opus-mt-de-en"),
 }
 logger.info(f"Loaded {len(LANGUAGE_PAIRS)} language pairs")
 
 
 def translate(text: str, language_pair: str) -> str:
     """Translate text using selected language pair."""
-    logger.info(f"translate() called, text length: {len(text)}, pair: {language_pair}")
+    logger.info(f"translate() called | text_len={len(text)} | pair={language_pair}")
     
     if not text.strip():
         logger.warning("Empty text received")
@@ -48,9 +49,9 @@ def translate(text: str, language_pair: str) -> str:
     
     try:
         model = LANGUAGE_PAIRS[language_pair]
-        logger.info(f"Calling translation API with model: {model}")
+        logger.info(f"Calling translation | model={model}")
         result = client.translation(text, model=model)
-        logger.info(f"Translation: {result.translation_text[:100]}")
+        logger.info(f"Translation: {result.translation_text[:50]}...")
         return result.translation_text
     except Exception as e:
         logger.error(f"API error: {e}")

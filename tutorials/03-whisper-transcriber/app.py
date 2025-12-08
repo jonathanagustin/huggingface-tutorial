@@ -11,9 +11,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Get token from environment (set in HF Space secrets)
+# Environment variables for configuration
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
+MODEL_ID = os.environ.get("MODEL_ID", "openai/whisper-large-v3-turbo")
+
 logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
+logger.info(f"MODEL_ID: {MODEL_ID}")
 
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
@@ -29,19 +32,16 @@ function() {
 
 def transcribe(audio) -> str:
     """Transcribe audio file or recording."""
-    logger.info(f"transcribe() called, audio: {audio}")
+    logger.info(f"transcribe() called | audio={audio}")
     
     if audio is None:
         logger.warning("No audio provided")
         return "🎤 Record or upload audio first!"
     
     try:
-        logger.info("Calling automatic_speech_recognition API...")
-        result = client.automatic_speech_recognition(
-            audio,
-            model="openai/whisper-tiny",
-        )
-        logger.info(f"Transcription length: {len(result.text)} chars")
+        logger.info(f"Calling automatic_speech_recognition | model={MODEL_ID}")
+        result = client.automatic_speech_recognition(audio, model=MODEL_ID)
+        logger.info(f"Transcription: {len(result.text)} chars")
         return result.text
     except Exception as e:
         logger.error(f"API error: {e}")
