@@ -21,15 +21,6 @@ logger.info(f"MODEL_ID: {MODEL_ID}")
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
 logger.info("InferenceClient initialized")
 
-# Force dark mode via URL parameter
-FORCE_DARK_MODE = """
-function() {
-    if (document.querySelectorAll('.dark').length === 0) {
-        document.querySelector('body').classList.add('dark');
-    }
-}
-"""
-
 
 def analyze(text: str) -> tuple[str, dict]:
     """Return emoji + label and confidence scores."""
@@ -56,7 +47,7 @@ def analyze(text: str) -> tuple[str, dict]:
 
 logger.info("Building Gradio interface...")
 
-with gr.Blocks(title="Sentiment Explorer", js=FORCE_DARK_MODE) as demo:
+with gr.Blocks(title="Sentiment Explorer") as demo:
     gr.Markdown("# 🎭 Sentiment Explorer\nType anything and see if it's positive or negative!")
 
     inp = gr.Textbox(
