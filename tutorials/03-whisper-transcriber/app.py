@@ -1,26 +1,46 @@
 import os
+import logging
 import gradio as gr
 from huggingface_hub import InferenceClient
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+logger = logging.getLogger(__name__)
+
 # Get token from environment (set in HF Space secrets)
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
+logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
+
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
+logger.info("InferenceClient initialized")
 
 
 def transcribe(audio) -> str:
     """Transcribe audio file or recording."""
+    logger.info(f"transcribe() called, audio: {audio}")
+    
     if audio is None:
+        logger.warning("No audio provided")
         return "🎤 Record or upload audio first!"
     
     try:
+        logger.info("Calling automatic_speech_recognition API...")
         result = client.automatic_speech_recognition(
             audio,
             model="openai/whisper-tiny",
         )
+        logger.info(f"Transcription length: {len(result.text)} chars")
         return result.text
     except Exception as e:
+        logger.error(f"API error: {e}")
         return f"❌ Error: {e}"
 
+
+logger.info("Building Gradio interface...")
 
 with gr.Blocks(title="Whisper Transcriber") as demo:
     gr.Markdown("# 🎙️ Whisper Transcriber\nRecord your voice or upload an audio file to get a transcription.")
@@ -41,4 +61,5 @@ with gr.Blocks(title="Whisper Transcriber") as demo:
     btn_upload.click(transcribe, inputs=upload, outputs=output)
 
 demo.queue()
+logger.info("Starting Gradio server...")
 demo.launch()

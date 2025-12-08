@@ -1,28 +1,49 @@
 import os
+import logging
 import gradio as gr
 from huggingface_hub import InferenceClient
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+logger = logging.getLogger(__name__)
+
 # Get token from environment (set in HF Space secrets)
 HF_TOKEN = os.environ.get("HF_TOKEN", "")
+logger.info(f"HF_TOKEN configured: {bool(HF_TOKEN)}")
+
 client = InferenceClient(token=HF_TOKEN) if HF_TOKEN else InferenceClient()
+logger.info("InferenceClient initialized")
 
 
 def generate(prompt: str, max_tokens: int, temperature: float) -> str:
     """Generate text from prompt."""
+    logger.info(f"generate() called, prompt length: {len(prompt)}, max_tokens: {max_tokens}, temp: {temperature}")
+    
     if not prompt.strip():
+        logger.warning("Empty prompt received")
         return "✏️ Enter a prompt!"
     
     try:
+        logger.info("Calling chat.completions API...")
         response = client.chat.completions.create(
             model="HuggingFaceH4/zephyr-7b-beta",
             messages=[{"role": "user", "content": prompt}],
             max_tokens=max_tokens,
             temperature=temperature,
         )
-        return response.choices[0].message.content
+        output = response.choices[0].message.content
+        logger.info(f"Generated {len(output)} chars")
+        return output
     except Exception as e:
+        logger.error(f"API error: {e}")
         return f"❌ Error: {e}"
 
+
+logger.info("Building Gradio interface...")
 
 with gr.Blocks(title="Text Playground") as demo:
     gr.Markdown("# ✍️ Text Playground\nGenerate creative text with powerful language models!")
@@ -60,4 +81,5 @@ with gr.Blocks(title="Text Playground") as demo:
     )
 
 demo.queue()
+logger.info("Starting Gradio server...")
 demo.launch()
